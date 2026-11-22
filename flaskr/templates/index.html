@@ -1,313 +1,40 @@
 {% extends "base.html" %}
-
 {% block title %}Portfolio{% endblock %}
-
-{% block meta_description %}Twan Terstappen - Professional Ethical Hacker and Cybersecurity Expert. Award-winning penetration tester with expertise in vulnerability assessment, security research, and cybersecurity consulting.{% endblock %}
-
-{% block meta_keywords %}Twan Terstappen, ethical hacker, cybersecurity expert, penetration tester, vulnerability assessment, security research, HALON winner, information security consultant{% endblock %}
-
-{% block og_title %}Twan Terstappen - Ethical Hacker & Cybersecurity Expert{% endblock %}
-{% block og_description %}Professional cybersecurity expert and ethical hacker specializing in penetration testing and vulnerability assessment. Award-winning security researcher.{% endblock %}
-
-{% block twitter_title %}Twan Terstappen - Ethical Hacker & Cybersecurity Expert{% endblock %}
-{% block twitter_description %}Professional cybersecurity expert and ethical hacker specializing in penetration testing and vulnerability assessment. Award-winning security researcher.{% endblock %}
-
+{% block meta_description %}Twan Terstappen is an ethical hacker and cybersecurity researcher focused on penetration testing, vulnerability assessment, and responsible disclosure.{% endblock %}
+{% block og_title %}Twan Terstappen | Ethical Hacker & Cybersecurity Researcher{% endblock %}
 {% block content %}
-
-<header class="min-h-screen flex items-center">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid lg:grid-cols-2 gap-12 items-center animate-fade-in-up">
-            <div class="space-y-8 text-center lg:text-left">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-text-primary leading-tight">Twan Terstappen</h1>
-                <p class="text-lg sm:text-xl text-accent-cyan font-medium" role="doc-subtitle">Ethical Hacker & Cybersecurity Enthusiast</p>
-                <p class="text-base sm:text-lg text-text-secondary leading-relaxed">
-                    Dedicated to enhancing digital security through thorough vulnerability analysis. 
-                    Experienced in advanced security assessment and threat research.
-                </p>
-                <nav class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" aria-label="Main actions">
-                    <a href="/achievements" class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-primary-blue to-accent-cyan text-white font-medium rounded-lg hover:scale-105 transform transition-all duration-200 shadow-lg hover:shadow-xl" aria-describedby="achievements-desc">
-                        <i class="fas fa-trophy mr-2" aria-hidden="true"></i>
-                        View Achievements
-                    </a>
-                    <span id="achievements-desc" class="sr-only">View my cybersecurity awards and recognitions</span>
-                    <a href="/get-in-touch" class="inline-flex items-center justify-center px-6 py-3 border-2 border-accent-cyan text-accent-cyan font-medium rounded-lg hover:bg-accent-cyan hover:text-primary-dark transform transition-all duration-200" aria-describedby="contact-desc">
-                        <i class="fas fa-envelope mr-2" aria-hidden="true"></i>
-                        Get In Touch
-                    </a>
-                    <span id="contact-desc" class="sr-only">Contact me for cybersecurity consulting</span>
-                </nav>
-            </div>
-            <div class="relative flex justify-center">
-                <div class="relative">
-                    <div class="absolute inset-0 bg-gradient-to-r from-primary-blue to-accent-cyan rounded-full blur-3xl opacity-20 animate-pulse" aria-hidden="true"></div>
-                    <img src="{{ url_for('static', filename='images/headshot-foto-Twan.jpg') }}" 
-                         alt="Professional headshot of Twan Terstappen, ethical hacker and cybersecurity expert" 
-                         class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 object-cover rounded-full border-4 border-accent-cyan shadow-2xl"
-                         width="384" height="384"
-                         loading="eager"
-                         fetchpriority="high" />
-                </div>
-            </div>
-        </div>
+<section class="intro container" aria-labelledby="hero-heading">
+    <div class="intro-copy">
+        <h1 id="hero-heading">Hi, I'm Twan<br><span>Master's student</span></h1>
+        <p class="intro-bio">I'm interested in how applications work, where they fail, and what it takes to fix them.</p>
+        <p class="intro-bio">I've competed in penetration testing events and contributed to responsible vulnerability disclosure.</p>
+        <div class="intro-actions"><a class="button" href="#work">See my work</a><a class="text-link" href="mailto:info@twanterstappen.nl">Email me</a></div>
     </div>
-</header>
-
-<!-- Skills Section -->
-<section class="py-20 bg-secondary-dark/50" aria-labelledby="expertise-heading">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <header class="text-center mb-16">
-            <h2 id="expertise-heading" class="text-4xl font-bold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent mb-4">Core Expertise</h2>
-            <p class="text-xl text-text-secondary max-w-2xl mx-auto">Areas where I excel in cybersecurity and ethical hacking</p>
-        </header>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" role="list" aria-label="Core expertise areas">
-            <article class="bg-card-bg rounded-2xl p-8 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 animate-fade-in-up" role="listitem">
-                <header class="flex items-center mb-6">
-                    <div class="w-12 h-12 bg-gradient-to-r from-primary-blue to-accent-cyan rounded-xl flex items-center justify-center mr-4" aria-hidden="true">
-                        <i class="fas fa-bug text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-text-primary">Vulnerability Assessment</h3>
-                </header>
-                <p class="text-text-secondary leading-relaxed">Identifying and analyzing security vulnerabilities across multiple platforms and systems.</p>
-            </article>
-            
-            <article class="bg-card-bg rounded-2xl p-8 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 animate-fade-in-up" style="animation-delay: 0.2s;" role="listitem">
-                <header class="flex items-center mb-6">
-                    <div class="w-12 h-12 bg-gradient-to-r from-accent-green to-accent-cyan rounded-xl flex items-center justify-center mr-4" aria-hidden="true">
-                        <i class="fas fa-shield-alt text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-text-primary">Penetration Testing</h3>
-                </header>
-                <p class="text-text-secondary leading-relaxed">Comprehensive security testing to identify weaknesses before malicious actors can exploit them.</p>
-            </article>
-            
-            <article class="bg-card-bg rounded-2xl p-8 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 animate-fade-in-up" style="animation-delay: 0.4s;" role="listitem">
-                <header class="flex items-center mb-6">
-                    <div class="w-12 h-12 bg-gradient-to-r from-primary-blue to-accent-cyan rounded-xl flex items-center justify-center mr-4" aria-hidden="true">
-                        <i class="fas fa-search text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-text-primary">Security Research</h3>
-                </header>
-                <p class="text-text-secondary leading-relaxed">Research in emerging threats and innovative security methodologies.</p>
-            </article>
+    <aside class="education-summary" aria-label="Current education">
+        <p class="eyebrow">Right now</p>
+        <div class="study-status"><span class="status-dot" aria-hidden="true"></span>Current education</div>
+        <h2>MSc Security and Network Engineering (OS3)</h2>
+        <p>University of Amsterdam</p>
+        <a class="text-link" href="https://www.os3.nl/start" target="_blank" rel="noopener noreferrer">About the programme <span aria-hidden="true">↗</span></a>
+        <div class="profile-links"><a href="https://github.com/twanterstappen" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/twanterstappen/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+    </aside>
+</section>
+<section class="container section work-section" id="work" aria-labelledby="work-heading">
+    <header class="section-header"><div><p class="eyebrow">Research & competitions</p><h2 id="work-heading">Some of my work</h2></div><a class="text-link" href="/achievements">All achievements</a></header>
+    <div class="work-notebook">
+        <article class="featured-result">
+            <a class="work-image" href="/achievements"><img src="{{ url_for('static', filename='images/zeroday-zoetermeer-2025.jpeg') }}" alt="Our team at ZeroDay Zoetermeer in 2025" loading="lazy"><span class="photo-label">ZeroDay Zoetermeer / 2025</span></a>
+            <div class="featured-copy"><p class="eyebrow">2025 / First place</p><h3><a href="/achievements">ZeroDay Zoetermeer</a></h3><p>Our team took first place at the penetration testing event. We found multiple vulnerabilities and delivered a detailed security assessment report.</p></div>
+        </article>
+        <div class="research-records">
+            <article class="research-record"><p class="eyebrow">2024 / Responsible disclosure</p><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-51362" target="_blank" rel="noopener noreferrer">CVE-2024-51362</a></h3><p>A vulnerability I contributed to through responsible disclosure, now listed in the National Vulnerability Database.</p><a class="text-link" href="https://nvd.nist.gov/vuln/detail/CVE-2024-51362" target="_blank" rel="noopener noreferrer">Read the CVE record <span aria-hidden="true">↗</span></a></article>
+            <article class="research-record"><p class="eyebrow">2024 / Two awards</p><h3><a href="/achievements">HALON 2024</a></h3><p>Recognized for the most verified vulnerabilities across most targets, and the most advanced verified vulnerability.</p></article>
+            <article class="research-record"><p class="eyebrow">2023 / Top performer</p><h3><a href="/achievements">HALON 2023</a></h3><p>Awarded for finding the most vulnerabilities at the most participating organisations.</p></article>
         </div>
     </div>
 </section>
-
-<!-- Technology Stack Section -->
-<section class="py-20" aria-labelledby="tech-stack-heading">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <header class="text-center mb-16">
-            <h2 id="tech-stack-heading" class="text-4xl font-bold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent mb-4">Technology Stack</h2>
-            <p class="text-xl text-text-secondary max-w-2xl mx-auto">Tools and technologies I work with daily</p>
-        </header>
-        
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-6" role="list" aria-label="Technology stack">
-            <!-- Python -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fab fa-python text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">Python</h3>
-                <p class="text-sm text-text-secondary">Automation & Scripts</p>
-            </div>
-
-            <!-- Docker -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" style="animation-delay: 0.1s;" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-blue-400 to-blue-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fab fa-docker text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">Docker</h3>
-                <p class="text-sm text-text-secondary">Containerization</p>
-            </div>
-
-            <!-- Web Development -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" style="animation-delay: 0.2s;" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-orange-400 to-red-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fas fa-code text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">Web Dev</h3>
-                <p class="text-sm text-text-secondary">Full Stack</p>
-            </div>
-
-            <!-- AI/ML -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" style="animation-delay: 0.3s;" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-indigo-400 to-purple-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fas fa-brain text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">AI/ML</h3>
-                <p class="text-sm text-text-secondary">Machine Learning</p>
-            </div>
-
-            <!-- Git -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" style="animation-delay: 0.4s;" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-red-500 to-red-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fab fa-git-alt text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">Git</h3>
-                <p class="text-sm text-text-secondary">Version Control</p>
-            </div>
-
-            <!-- Penetration Testing -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" style="animation-delay: 0.5s;" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-green-400 to-green-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fas fa-user-secret text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">Pentesting</h3>
-                <p class="text-sm text-text-secondary">Security Testing</p>
-            </div>
-
-            <!-- Bug Bounty -->
-            <div class="group bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300 hover:scale-105 animate-fade-in-up text-center" style="animation-delay: 0.6s;" role="listitem">
-                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-400 to-purple-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    <i class="fas fa-bug text-white text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-text-primary mb-2">Bug Bounty</h3>
-                <p class="text-sm text-text-secondary">Vulnerability Research</p>
-            </div>
-        </div>
-    </div>
+<section class="container section personal-section" id="about" aria-labelledby="about-heading">
+    <div class="personal-grid"><div><p class="eyebrow">About me</p><h2 id="about-heading">The work behind the findings</h2><p>My focus is application security. I investigate vulnerabilities, work out their impact, and document what needs to change.</p><p>Alongside that work, I'm studying Security and Network Engineering at the University of Amsterdam.</p><a class="text-link" href="https://app.hackthebox.com/users/1472413" target="_blank" rel="noopener noreferrer">Hack The Box <span aria-hidden="true">↗</span></a><a class="text-link personal-link" href="https://tryhackme.com/p/LangeManV1" target="_blank" rel="noopener noreferrer">TryHackMe <span aria-hidden="true">↗</span></a></div>
+    <div class="toolkit"><p class="eyebrow">Tools & interests</p><div class="tool-list">{% for name, description in [('Python', 'Automation & scripts'), ('Docker', 'Containerization'), ('Web development', 'Full stack'), ('AI / ML', 'Machine learning'), ('Git', 'Version control'), ('Pentesting', 'Security testing'), ('Bug bounty', 'Vulnerability research')] %}<div class="tool-item"><h3>{{ name }}</h3><p>{{ description }}</p></div>{% endfor %}</div></div></div>
 </section>
-
-<!-- Timeline Section -->
-<section class="py-20 bg-secondary-dark/50" aria-labelledby="timeline-heading">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <header class="text-center mb-16">
-            <h2 id="timeline-heading" class="text-4xl font-bold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent mb-4">Education & Achievements</h2>
-            <p class="text-xl text-text-secondary max-w-2xl mx-auto">My academic journey in cybersecurity and technology</p>
-        </header>
-        
-        <div class="relative" role="list" aria-label="Education timeline">
-            <!-- Timeline Line -->
-            <div class="absolute left-4 md:left-1/2 transform md:-translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-blue via-accent-cyan to-accent-green" aria-hidden="true"></div>
-            
-            <!-- Timeline Item 1 - Cisco IT Essentials -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-blue-500 to-primary-blue rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-certificate text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">January 2020</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">Cisco IT Essentials</h3>
-                        <p class="text-text-secondary mt-2">Completed foundational Cisco certification covering computer hardware, operating systems, and networking fundamentals.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 2 - IT-Expert MBO -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.2s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-primary-blue to-accent-cyan rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-graduation-cap text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pl-8 md:ml-auto">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">July 2022</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">IT-Expert MBO</h3>
-                        <p class="text-text-secondary mt-2">Completed <strong>Cum Laude</strong> with specialty in Network Management, focusing on creating, maintaining, and improving (Cisco) networks.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 3 - HALON 2023 Achievement -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.4s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-accent-cyan to-accent-green rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-trophy text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">October 2023</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">HALON 2023 🏆</h3>
-                        <p class="text-text-secondary mt-2">Won an award at the prestigious HALON cybersecurity competition, demonstrating exceptional ethical hacking skills and cybersecurity expertise.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 4 - HALON 2024 Achievement -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.5s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-accent-green to-yellow-400 rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-trophy text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pl-8 md:ml-auto">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">December 2024</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">HALON 2024 🏆</h3>
-                        <p class="text-text-secondary mt-2">Won 2 awards at HALON 2024, showcasing outstanding performance and continued excellence in cybersecurity competitions.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 5 - CVE-2024-51362 -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.6s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-red-500 to-red-600 rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-exclamation text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">November 2024</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2"><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-51362" class="hover:text-accent-cyan transition-colors">CVE-2024-51362</a></h3>
-                        <p class="text-text-secondary mt-2">Identified and contributed to the disclosure of CVE-2024-51362, demonstrating commitment to security research and vulnerability disclosure.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 6 - AI Minor -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.7s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-graduation-cap text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pl-8 md:ml-auto">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">January 2025</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">Minor: Applied Artificial Intelligence</h3>
-                        <p class="text-text-secondary mt-2">Focused on AI/ML development and creating advanced machine learning algorithms. Successfully completed coursework covering both theoretical foundations and practical implementations.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 7 - ZeroDay Zoetermeer 2025 -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.8s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-orange-400 to-red-400 rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-trophy text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">June 2025</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">ZeroDay Zoetermeer 🏆</h3>
-                        <p class="text-text-secondary mt-2">Me and my team won the ZeroDay cybersecurity competition in Zoetermeer, demonstrating excellent teamwork and cybersecurity skills.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 8 - Software Reversing Minor -->
-            <div class="relative flex items-center mb-12 animate-fade-in-up" style="animation-delay: 0.9s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-red-400 to-pink-400 rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-graduation-cap text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pl-8 md:ml-auto">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">July 2025</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">Minor: Software Reversing & Exploitation</h3>
-                        <p class="text-text-secondary mt-2">Specialized in reversing software from ELF and EXE binaries and developing exploitation techniques. Advanced training in cybersecurity methodologies and vulnerability analysis.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Item 9 - Bachelor Degree -->
-            <div class="relative flex items-center animate-fade-in-up" style="animation-delay: 1.0s;" role="listitem">
-                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full border-4 border-background flex items-center justify-center" aria-hidden="true">
-                    <i class="fas fa-graduation-cap text-white text-sm"></i>
-                </div>
-                <div class="ml-16 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
-                    <div class="bg-card-bg rounded-2xl p-6 border border-border-color hover:border-accent-cyan/50 transition-all duration-300">
-                        <time class="text-accent-cyan font-semibold text-sm">2026</time>
-                        <h3 class="text-xl font-bold text-text-primary mt-2">Cybersecurity Bachelor <span class="text-accent-green text-sm">(In Progress)</span></h3>
-                        <p class="text-text-secondary mt-2">Currently pursuing a Bachelor's degree in Cybersecurity to further advance expertise</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 {% endblock %}

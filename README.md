@@ -3,9 +3,9 @@
 [![Build and Deploy](https://github.com/twanterstappen/portfolio/actions/workflows/build-and-deploy-portfolio.yml/badge.svg)](https://github.com/twanterstappen/portfolio/actions/workflows/build-and-deploy-portfolio.yml)
 [![Testing](https://github.com/twanterstappen/portfolio/actions/workflows/python-testing.yml/badge.svg)](https://github.com/twanterstappen/portfolio/actions/workflows/python-testing.yml)
 ![Website Status](https://img.shields.io/website?url=https%3A%2F%2Ftwanterstappen.nl%2F&up_message=live)
-![Python Version](https://img.shields.io/badge/Python-3.11-blue?style=flat&logo=python&logoColor=white)
-![Flask Version](https://img.shields.io/badge/Flask-3.1.0-blue?style=flat&logo=flask&logoColor=white)
-![Gunicorn Version](https://img.shields.io/badge/Gunicorn-20.1.0-blue?style=flat&logo=gunicorn&logoColor=white)
+![Python Version](https://img.shields.io/badge/Python-3.15.2-blue?style=flat&logo=python&logoColor=white)
+![Flask Version](https://img.shields.io/badge/Flask-3.1.3-blue?style=flat&logo=flask&logoColor=white)
+![Gunicorn Version](https://img.shields.io/badge/Gunicorn-27.0.1-blue?style=flat&logo=gunicorn&logoColor=white)
 ![Nginx Version](https://img.shields.io/badge/Nginx-latest-blue?style=flat&logo=nginx&logoColor=white)
 
 

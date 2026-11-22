@@ -1,31 +1,24 @@
 {
-    "name": "Twan Terstappen - Ethical Hacker & Cybersecurity specialist",
+    "name": "Twan Terstappen — Ethical Hacker & Cybersecurity Researcher",
     "short_name": "Twan Terstappen",
-    "description": "Portfolio of Twan Terstappen, award-winning ethical hacker and cybersecurity specialist in penetration testing and vulnerability assessment.",
+    "description": "Portfolio of Twan Terstappen, ethical hacker and cybersecurity researcher focused on penetration testing and vulnerability assessment.",
     "icons": [
         {
-            "src": "/static/images/favicon/android-chrome-192x192.png",
+            "src": "/static/images/favicon/android-chrome-192x192.png?v=plex-tt",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/static/images/favicon/android-chrome-512x512.png",
+            "src": "/static/images/favicon/android-chrome-512x512.png?v=plex-tt",
             "sizes": "512x512",
             "type": "image/png"
         }
     ],
-    "theme_color": "#0066ff",
-    "background_color": "#0a0a0a",
+    "theme_color": "#0c0e0d",
+    "background_color": "#0c0e0d",
     "display": "standalone",
     "start_url": "/",
     "scope": "/",
     "lang": "en",
-    "categories": ["portfolio", "cybersecurity", "technology"],
-    "screenshots": [
-        {
-            "src": "/static/images/headshot-foto-Twan.jpg",
-            "sizes": "640x640",
-            "type": "image/jpeg"
-        }
-    ]
+    "categories": ["portfolio", "cybersecurity", "technology"]
 }
