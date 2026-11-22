@@ -1,17 +1,18 @@
 import pytest
-import os
-from dotenv import load_dotenv
+
 from flaskr import create_app
+from flaskr.extensions import db
 
-load_dotenv('test.env')
 
-@pytest.fixture()
-def app():
+@pytest.fixture
+def app(monkeypatch):
+    monkeypatch.setenv('FLASK_ENV', 'testing')
     app = create_app()
-
     yield app
-    
-    
-@pytest.fixture()
+    with app.app_context():
+        db.engine.dispose()
+
+
+@pytest.fixture
 def client(app):
     return app.test_client()
