@@ -6,7 +6,7 @@
 ![Python Version](https://img.shields.io/badge/Python-3.15.2-blue?style=flat&logo=python&logoColor=white)
 ![Flask Version](https://img.shields.io/badge/Flask-3.1.3-blue?style=flat&logo=flask&logoColor=white)
 ![Gunicorn Version](https://img.shields.io/badge/Gunicorn-27.0.1-blue?style=flat&logo=gunicorn&logoColor=white)
-![Nginx Version](https://img.shields.io/badge/Nginx-latest-blue?style=flat&logo=nginx&logoColor=white)
+![Nginx base image](https://img.shields.io/badge/Alpine-3.24.4-blue?style=flat&logo=alpinelinux&logoColor=white)
 
 
 ## About the Project
