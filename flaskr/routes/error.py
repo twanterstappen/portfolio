@@ -1,4 +1,5 @@
 from flask import render_template, Blueprint, request, g
+from werkzeug.exceptions import HTTPException
 
 bp = Blueprint('error', __name__)
 
@@ -13,4 +14,9 @@ def general(error):
 
     g.error = error
     g.error_code = error_code
-    return render_template("errors/general.html")
+    page = render_template("errors/general.html")
+    if isinstance(error, HTTPException):
+        response = error.get_response()
+        response.set_data(page)
+        return response
+    return page, 500

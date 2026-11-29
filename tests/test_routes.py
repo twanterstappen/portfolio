@@ -21,6 +21,23 @@ def test_coming_soon(client):
     assert b"Coming Soon" in response.data
 
 
+def test_blog_archive_links_to_all_posts(client):
+    archive = client.get('/blogs', follow_redirects=True)
+    assert archive.status_code == 200
+    assert archive.request.path == '/blog'
+    links = re.findall(r'href="(/blog/[^"]+)"', archive.get_data(as_text=True))
+    assert links
+    for link in links:
+        post = client.get(link)
+        assert post.status_code == 200
+        assert b'property="og:type" content="article"' in post.data
+        assert b'href="/blog">\xe2\x86\x90 All posts</a>' in post.data
+
+
+def test_missing_blog_post_returns_404(client):
+    assert client.get('/blog/missing-post').status_code == 404
+
+
 @pytest.mark.parametrize('path', ['/', '/achievements', '/contact', '/get-in-touch', '/coming-soon'])
 def test_public_pages_have_valid_portrait_free_metadata(client, path):
     response = client.get(path)
