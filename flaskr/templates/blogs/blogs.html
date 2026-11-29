@@ -1,5 +1,34 @@
 {% extends "base.html" %}
 {% block title %}Blog{% endblock %}
+{% block meta_description %}Blog by Twan Terstappen.{% endblock %}
+{% block og_description %}{{ self.meta_description() }}{% endblock %}
+{% block twitter_description %}{{ self.meta_description() }}{% endblock %}
+{% macro entry(slug, post, featured=false) %}
+<article class="blog-entry{% if featured %} blog-entry-featured{% endif %}">
+    <p class="blog-topic">{{ post.topic }}</p>
+    <h2><a href="{{ url_for('main.blog_post', slug=slug) }}">{{ post.title }}</a></h2>
+    <p class="blog-summary">{{ post.summary }}</p>
+    <span class="blog-arrow" aria-hidden="true">↗</span>
+</article>
+{% endmacro %}
 {% block content %}
-<section class="container holding-page" aria-labelledby="blog-heading"><p class="section-index">Notes / Security & research</p><h1 id="blog-heading">Blog coming<br><em>soon.</em></h1><p>I’m working on articles about cybersecurity, ethical hacking, and security research. The next note will be worth the read.</p><a class="button" href="/">Back to home</a></section>
+<section class="container page-section blog-page" aria-labelledby="blog-heading">
+    <header class="page-heading blog-heading">
+        <h1 id="blog-heading">Blog</h1>
+        <p>{{ 'Notes on cybersecurity and network engineering.' if posts else 'No posts yet.' }}</p>
+    </header>
+    {% if posts %}
+    {% set entries = posts.items() | list %}
+    <div class="blog-archive">
+        {{ entry(entries[0][0], entries[0][1], featured=true) }}
+        {% if entries | length > 1 %}
+        <div class="blog-entries">
+            {% for slug, post in entries[1:] %}
+            {{ entry(slug, post) }}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
 {% endblock %}

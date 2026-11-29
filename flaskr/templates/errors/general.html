@@ -1,7 +1,13 @@
 {% extends "base.html" %}
-{% block title %}{% if g.error_code %}{{ g.error_code }} - {% endif %}Error{% endblock %}
-{% block meta_description %}Error page — return to Twan Terstappen’s cybersecurity portfolio.{% endblock %}
-{% block meta_keywords %}404 error, page not found, Twan Terstappen, portfolio{% endblock %}
+{% block title %}{{ error_title }}{% endblock %}
+{% block meta_description %}{{ error_title }} on Twan Terstappen's portfolio.{% endblock %}
 {% block content %}
-<section class="container holding-page" aria-labelledby="error-heading"><p class="section-index">{% if g.error_code %}{{ g.error_code }} / {% endif %}Something went wrong</p><h1 id="error-heading">Page<br><em>unavailable.</em></h1><p>{{ g.error or "The page you are looking for cannot be found." }}</p>{% if g.path %}<p class="error-path">Requested page: {{ g.path }}</p>{% endif %}<a class="button" href="/">Return home</a></section>
+<section class="container holding-page" aria-labelledby="error-heading">
+    <p class="section-index">Error {{ error_code }}</p>
+    <h1 id="error-heading">{{ error_title }}</h1>
+    {% if error_code == 404 %}
+    <p>This page may have moved or been removed.</p>
+    {% endif %}
+    <a class="button" href="{{ url_for('main.home') }}">Return home</a>
+</section>
 {% endblock %}

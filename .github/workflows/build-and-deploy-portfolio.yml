@@ -13,10 +13,10 @@ jobs:
 
     steps:
     - name: Check out code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7.0.1
 
     - name: Deploy using SSH
-      uses: appleboy/ssh-action@master
+      uses: appleboy/ssh-action@v1.2.5
       with:
         host: ${{ secrets.HOST }}
         username: ${{ secrets.USERNAME }}
@@ -29,11 +29,9 @@ jobs:
           # Pull the latest code from the repository
           git pull origin main
           
-          # Bring down the existing Docker environment
-          sudo docker compose down --rmi all --volumes --remove-orphans
-
-          # Rebuild and start the Docker containers
-          sudo docker compose up --build -d
+          # Rebuild the images and retain the app's data volume across deploys.
+          sudo docker compose build --pull
+          sudo docker compose up -d --remove-orphans --wait
 
           # Verify the status of the containers
           sudo docker compose ps

@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='32') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='34') }}">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -71,8 +71,8 @@
             <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
             </div>
             <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
-                {% for path, label in [('/', 'Home'), ('/#work', 'Work'), ('/#about', 'About'), ('/achievements', 'Achievements'), ('/get-in-touch', 'Contact')] %}
-                <a href="{{ path }}" {% if g.current_route == path or (path == '/get-in-touch' and g.current_route == '/contact') %}aria-current="page"{% endif %}>{{ label }}</a>
+                {% for path, label in [('/', 'Home'), ('/#work', 'Work'), ('/#about', 'About'), ('/achievements', 'Achievements'), (url_for('main.blog'), 'Blog'), ('/get-in-touch', 'Contact')] %}
+                <a href="{{ path }}" {% if g.current_route == path or (path == '/get-in-touch' and g.current_route == '/contact') %}aria-current="page"{% elif label == 'Blog' and request.endpoint == 'main.blog_post' %}aria-current="location"{% endif %}>{{ label }}</a>
                 {% endfor %}
             </nav>
         </div>
@@ -87,7 +87,7 @@
             <div class="social-links" aria-label="Social profiles">
                 <a href="https://linkedin.com/in/twanterstappen" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
                 <a href="https://github.com/twanterstappen" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="https://app.hackthebox.com/users/1472413" target="_blank" rel="noopener noreferrer">Hack The Box <span aria-hidden="true">↗</span></a>
+                <a href="https://profile.hackthebox.com/profile/019c91c2-c4c0-72c6-a269-fda232238fe3" target="_blank" rel="noopener noreferrer">Hack The Box <span aria-hidden="true">↗</span></a>
                 <a href="https://tryhackme.com/p/LangeManV1" target="_blank" rel="noopener noreferrer">TryHackMe <span aria-hidden="true">↗</span></a>
             </div>
         </div>

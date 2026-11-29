@@ -1,6 +1,7 @@
-from flask import Blueprint, render_template, redirect, url_for, request, g, make_response
+from flask import Blueprint, abort, render_template, redirect, url_for, request, g, make_response
 from datetime import datetime
-# from models import db, Project, BlogPost  # Import database and models
+
+from ..blog import POSTS
 
 bp = Blueprint('main', __name__)
 
@@ -13,13 +14,22 @@ def home():
     return render_template('index.html')
 
 
-@bp.route('/<any>')
-def any(any):
-    return redirect(url_for('main.coming_soon'), code=302)
+@bp.route('/blog')
+def blog():
+    return render_template('blogs/blogs.html', posts=POSTS)
 
-# @bp.route('/blogs')
-# def blogs():
-#     return render_template('blogs/blogs.html')
+
+@bp.route('/blogs')
+def blogs():
+    return redirect(url_for('main.blog'), code=301)
+
+
+@bp.route('/blog/<slug>')
+def blog_post(slug):
+    post = POSTS.get(slug)
+    if post is None:
+        abort(404)
+    return render_template('blogs/post.html', post=post, slug=slug)
 
 @bp.route('/achievements')
 def achievements():
@@ -59,13 +69,12 @@ def sitemap():
         'priority': '0.8'
     })
     
-    # Add other pages as they become available
-    # pages.append({
-    #     'url': url_for('main.blogs', _external=True),
-    #     'lastmod': ten_days_ago,
-    #     'changefreq': 'weekly',
-    #     'priority': '0.7'
-    # })
+    pages.append({
+        'url': url_for('main.blog', _external=True),
+        'lastmod': ten_days_ago,
+        'changefreq': 'monthly',
+        'priority': '0.7'
+    })
     
     sitemap_xml = render_template('sitemap.xml', pages=pages)
     response = make_response(sitemap_xml)
@@ -98,9 +107,3 @@ Disallow: /static/images/favicon/
 #     # Fetch all projects from the database
 #     projects = Project.query.all()
 #     return render_template('portfolio.html', projects=projects)
-
-# @bp.route('/blog')
-# def blog():
-#     # Fetch all blog posts from the database
-#     posts = BlogPost.query.order_by(BlogPost.date.desc()).all()
-#     return render_template('blog.html', posts=posts)

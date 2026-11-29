@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block meta_description %}{{ post.summary }}{% endblock %}
+{% block og_description %}{{ self.meta_description() }}{% endblock %}
+{% block twitter_description %}{{ self.meta_description() }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block content %}
+<div class="container page-section blog-reading">
+    <a class="text-link blog-back" href="{{ url_for('main.blog') }}">← All posts</a>
+    <article aria-labelledby="post-heading">
+        <header class="page-heading blog-post-heading">
+            <p class="blog-topic">{{ post.topic }}</p>
+            <h1 id="post-heading">{{ post.title }}</h1>
+            <p class="blog-summary">{{ post.summary }}</p>
+        </header>
+        <div class="blog-prose">
+            {% include "blogs/posts/" ~ slug ~ ".html" %}
+        </div>
+    </article>
+</div>
+{% endblock %}

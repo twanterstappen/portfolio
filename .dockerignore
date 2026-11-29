@@ -1,0 +1,17 @@
+**
+!docker/
+!docker/Dockerfile-flask
+!docker/Dockerfile-nginx
+!flaskr/
+!flaskr/**
+!nginx/
+!nginx/*.conf
+!requirements-runtime.txt
+!wsgi.py
+
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
