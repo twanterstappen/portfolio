@@ -14,10 +14,6 @@ def home():
     return render_template('index.html')
 
 
-@bp.route('/<any>')
-def any(any):
-    return redirect(url_for('main.coming_soon'), code=302)
-
 @bp.route('/blog')
 def blog():
     return render_template('blogs/blogs.html', posts=POSTS)

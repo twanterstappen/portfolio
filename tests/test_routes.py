@@ -8,12 +8,14 @@ def test_home(client):
     assert response.status_code == 200
     assert b"Ethical Hacker" in response.data
     
-def test_any(client):
-    response = client.get('/does-not-exist')
-    assert response.status_code == 302  
-    assert b"Redirecting" in response.data  
-    assert response.headers["Location"]
-    assert response.headers["Location"] == "/coming-soon" 
+@pytest.mark.parametrize('path', [
+    '/does-not-exist', '/missing/page', '/blog/missing-post', '/static/missing.css',
+])
+def test_unknown_url_returns_404(client, path):
+    response = client.get(path)
+    assert response.status_code == 404
+    assert b'Page not found' in response.data
+    assert 'Location' not in response.headers
     
 def test_coming_soon(client):
     response = client.get('/coming-soon')
@@ -27,10 +29,6 @@ def test_blog_archive_shows_empty_state(client):
     assert archive.request.path == '/blog'
     assert b'No posts yet.' in archive.data
     assert not re.search(r'href="/blog/[^"]+"', archive.get_data(as_text=True))
-
-
-def test_missing_blog_post_returns_404(client):
-    assert client.get('/blog/missing-post').status_code == 404
 
 
 @pytest.mark.parametrize('path', ['/', '/achievements', '/contact', '/get-in-touch', '/coming-soon'])
