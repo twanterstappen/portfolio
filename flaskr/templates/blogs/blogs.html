@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Blog{% endblock %}
-{% block meta_description %}Notes on security reporting, network engineering, and responsible disclosure.{% endblock %}
+{% block meta_description %}Blog by Twan Terstappen.{% endblock %}
 {% block og_description %}{{ self.meta_description() }}{% endblock %}
 {% block twitter_description %}{{ self.meta_description() }}{% endblock %}
 {% macro entry(slug, post, featured=false) %}
@@ -15,7 +15,7 @@
 <section class="container page-section blog-page" aria-labelledby="blog-heading">
     <header class="page-heading blog-heading">
         <h1 id="blog-heading">Blog</h1>
-        <p>Notes on cybersecurity and network engineering.</p>
+        <p>{{ 'Notes on cybersecurity and network engineering.' if posts else 'No posts yet.' }}</p>
     </header>
     {% if posts %}
     {% set entries = posts.items() | list %}
@@ -29,9 +29,6 @@
         </div>
         {% endif %}
     </div>
-    <p class="blog-preview-note">These sample posts are here to preview the layout.</p>
-    {% else %}
-    <p class="blog-preview-note">No posts yet.</p>
     {% endif %}
 </section>
 {% endblock %}

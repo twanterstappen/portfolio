@@ -21,17 +21,12 @@ def test_coming_soon(client):
     assert b"Coming Soon" in response.data
 
 
-def test_blog_archive_links_to_all_posts(client):
+def test_blog_archive_shows_empty_state(client):
     archive = client.get('/blogs', follow_redirects=True)
     assert archive.status_code == 200
     assert archive.request.path == '/blog'
-    links = re.findall(r'href="(/blog/[^"]+)"', archive.get_data(as_text=True))
-    assert links
-    for link in links:
-        post = client.get(link)
-        assert post.status_code == 200
-        assert b'property="og:type" content="article"' in post.data
-        assert b'href="/blog">\xe2\x86\x90 All posts</a>' in post.data
+    assert b'No posts yet.' in archive.data
+    assert not re.search(r'href="/blog/[^"]+"', archive.get_data(as_text=True))
 
 
 def test_missing_blog_post_returns_404(client):
